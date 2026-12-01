@@ -205,6 +205,18 @@ npm run build
 
 ---
 
+## Deploy to Vercel
+
+This repository is pre-configured for full-stack Vercel deployment (`vercel.json` + `api/index.js`):
+
+1. Import `Suman01Dev/suman-das-portfolio` in [Vercel](https://vercel.com/new) (leave **Root Directory** as `./`).
+2. *(Recommended for persistent inquiries & stars)* Connect a cloud PostgreSQL database (such as **Neon**, **Supabase**, or **Vercel Postgres**) and add `DATABASE_URL` in **Project Settings -> Environment Variables**.
+   - On first request, the serverless API automatically creates the schema (`schema.sql`) and seeds initial data (`seed.sql`) if the database is empty.
+   - If `DATABASE_URL` is omitted, the Vercel API falls back to in-memory `pg-mem` emulation so the site runs immediately.
+3. Click **Deploy** — Vercel builds `frontend/dist` and serves `/api/*` via `api/index.js`.
+
+---
+
 ## Contact
 
 - **Name**: Suman Das

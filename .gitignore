@@ -9,6 +9,7 @@ dist/
 .env
 .env.local
 .env.*.local
+.vercel/
 
 # Logs & OS artifacts
 *.log

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Mail, MapPin, Phone, Send, Terminal } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { submitContact } from '../services/api';
 import type { HealthStatus, Profile } from '../types/portfolio';
 
@@ -21,7 +21,6 @@ export function ContactSection({
   const [inquiryType, setInquiryType] = useState('Full-Time Role');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [receiptJson, setReceiptJson] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{
     type: 'success' | 'error';
     text: string;
@@ -43,22 +42,9 @@ export function ContactSection({
         message
       });
       onInquirySaved(result.totalInquiries);
-      setReceiptJson(
-        JSON.stringify(
-          {
-            status: '201 Created',
-            storedIn: health?.database.engine || 'postgresql',
-            id: result.submission.id,
-            inquiryType: result.submission.inquiry_type,
-            createdAt: result.submission.created_at
-          },
-          null,
-          2
-        )
-      );
       setFeedback({
         type: 'success',
-        text: `Received, ${result.submission.name}! Your inquiry (#${result.submission.id}) was persisted to PostgreSQL.`
+        text: `Thank you, ${result.submission.name}. Your message has been received and saved securely.`
       });
       setName('');
       setEmail('');
@@ -74,22 +60,6 @@ export function ContactSection({
     }
   };
 
-  const livePreview =
-    receiptJson ||
-    JSON.stringify(
-      {
-        endpoint: 'POST /api/contact',
-        payload: {
-          name: name || 'Your Name',
-          email: email || 'you@company.com',
-          inquiryType,
-          message: message ? `${message.slice(0, 42)}...` : 'Project or role details...'
-        }
-      },
-      null,
-      2
-    );
-
   return (
     <section id="contact" className="section">
       <div className="container">
@@ -98,42 +68,40 @@ export function ContactSection({
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.5 }}
         >
-          <span className="coord-eyebrow">04 // DIRECT LINE &amp; API TERMINAL</span>
-          <h2 className="section-title">Start a Conversation</h2>
+          <span className="prestige-kicker">Direct Concierge</span>
+          <h2 className="section-title">
+            Let&apos;s Build Something <span className="editorial-accent">Unforgettable</span>
+          </h2>
           <p className="section-subtitle">
-            Open to full-stack .NET, React, and Angular roles or architecture collaborations.
-            Messages validate via Node.js &amp; Express and persist straight to PostgreSQL.
+            Available for senior full-stack engineering roles, distributed architecture
+            engagements, and high-impact product builds worldwide.
           </p>
         </motion.div>
 
         <div className="contact-grid">
-          <div className="blueprint-card" style={{ display: 'grid', gap: '0.85rem' }}>
+          <div className="luxury-card" style={{ display: 'grid', gap: '0.85rem', alignContent: 'start' }}>
             <a href={`mailto:${profile.email}`} className="contact-link-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <Mail size={17} color="var(--accent-cyan)" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+                <Mail size={18} color="var(--accent-gold)" />
                 <div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                    EMAIL
-                  </div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Direct Email</div>
                   <div style={{ fontWeight: 600 }}>{profile.email}</div>
                 </div>
               </div>
-              <ExternalLink size={15} color="var(--text-muted)" />
+              <ArrowUpRight size={16} color="var(--text-muted)" />
             </a>
 
             <a href={`tel:${profile.phone.replace(/\s+/g, '')}`} className="contact-link-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <Phone size={17} color="var(--accent-emerald)" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+                <Phone size={18} color="var(--accent-emerald)" />
                 <div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                    PHONE
-                  </div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Phone</div>
                   <div style={{ fontWeight: 600 }}>{profile.phone}</div>
                 </div>
               </div>
-              <ExternalLink size={15} color="var(--text-muted)" />
+              <ArrowUpRight size={16} color="var(--text-muted)" />
             </a>
 
             <a
@@ -142,25 +110,21 @@ export function ContactSection({
               rel="noreferrer"
               className="contact-link-card"
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <ExternalLink size={17} color="var(--accent-amber)" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+                <ArrowUpRight size={18} color="var(--accent-cyan)" />
                 <div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                    LINKEDIN
-                  </div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>LinkedIn</div>
                   <div style={{ fontWeight: 600 }}>linkedin.com/in/suman-das-dev01</div>
                 </div>
               </div>
-              <ExternalLink size={15} color="var(--text-muted)" />
+              <ArrowUpRight size={16} color="var(--text-muted)" />
             </a>
 
             <div className="contact-link-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <MapPin size={17} color="var(--accent-amber)" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+                <MapPin size={18} color="var(--accent-violet)" />
                 <div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                    BASE
-                  </div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Location</div>
                   <div style={{ fontWeight: 600 }}>{profile.location}</div>
                 </div>
               </div>
@@ -170,44 +134,27 @@ export function ContactSection({
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.5rem',
+                gap: '0.55rem',
+                paddingTop: '0.4rem',
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.75rem',
                 color: 'var(--accent-emerald)'
               }}
             >
-              <span className={`status-dot ${dbConnected ? '' : 'offline'}`} />
+              <span className="status-dot" />
               <span>
                 {dbConnected
-                  ? 'API Healthy · Postgres Connected · Typical reply < 24h'
-                  : 'API Standby · Typical reply < 24h'}
+                  ? 'Direct Line Online · Typical response within 24 hours'
+                  : 'Typical response within 24 hours'}
               </span>
-            </div>
-
-            <div>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.72rem',
-                  color: 'var(--text-muted)',
-                  marginBottom: '0.45rem'
-                }}
-              >
-                <Terminal size={13} />
-                <span>{receiptJson ? 'LIVE SERVER RESPONSE' : 'LIVE REQUEST PREVIEW'}</span>
-              </div>
-              <pre className="terminal-preview">{livePreview}</pre>
             </div>
           </div>
 
-          <form className="blueprint-card form-grid" onSubmit={handleSubmit}>
+          <form className="luxury-card form-grid" onSubmit={handleSubmit}>
             <div className="form-row-2">
               <div>
                 <label className="field-label" htmlFor="contact-name">
-                  NAME *
+                  Your Name *
                 </label>
                 <input
                   id="contact-name"
@@ -215,7 +162,7 @@ export function ContactSection({
                   type="text"
                   required
                   minLength={2}
-                  placeholder="Hiring Manager / Founder"
+                  placeholder="Sarah Jenkins"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
@@ -223,14 +170,14 @@ export function ContactSection({
 
               <div>
                 <label className="field-label" htmlFor="contact-email">
-                  EMAIL *
+                  Work Email *
                 </label>
                 <input
                   id="contact-email"
                   className="field-input"
                   type="email"
                   required
-                  placeholder="name@company.com"
+                  placeholder="sarah@enterprise.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -240,7 +187,7 @@ export function ContactSection({
             <div className="form-row-2">
               <div>
                 <label className="field-label" htmlFor="contact-company">
-                  COMPANY / TEAM
+                  Company / Organization
                 </label>
                 <input
                   id="contact-company"
@@ -254,7 +201,7 @@ export function ContactSection({
 
               <div>
                 <label className="field-label" htmlFor="contact-type">
-                  TOPIC
+                  Engagement Type
                 </label>
                 <select
                   id="contact-type"
@@ -272,14 +219,14 @@ export function ContactSection({
 
             <div>
               <label className="field-label" htmlFor="contact-message">
-                MESSAGE *
+                How can we build together? *
               </label>
               <textarea
                 id="contact-message"
                 className="field-textarea"
                 required
                 minLength={10}
-                placeholder="Share details about the role, architecture, or project scope..."
+                placeholder="Share details about your team, system goals, or timeline..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               />
@@ -289,9 +236,9 @@ export function ContactSection({
               <div className={`alert-banner ${feedback.type}`}>{feedback.text}</div>
             )}
 
-            <button type="submit" className="btn btn-copper" disabled={submitting}>
+            <button type="submit" className="btn btn-prestige" disabled={submitting}>
               <Send size={15} />
-              <span>{submitting ? 'Sending to PostgreSQL...' : 'Send Message'}</span>
+              <span>{submitting ? 'Sending...' : 'Send Direct Message'}</span>
             </button>
           </form>
         </div>

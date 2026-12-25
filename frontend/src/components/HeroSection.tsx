@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import type { Profile } from '../types/portfolio';
 import { DeveloperCharacterStage } from './DeveloperCharacterStage';
 
@@ -9,56 +9,72 @@ interface HeroSectionProps {
   onSelectTech: (techLabel: string) => void;
 }
 
-const PROOF_METRICS = [
-  { value: '4+ Yrs', label: 'Production' },
-  { value: '30–40%', label: 'Faster Queries' },
-  { value: '8+', label: 'Angular Modules' },
-  { value: '200+', label: 'Enterprise Reports' }
+const AUTHORITY_METRICS = [
+  { value: '4+ Yrs', label: 'Enterprise Production Delivery' },
+  { value: 'UK Scale', label: 'Direct Client Commerce & WMS' },
+  { value: '30–40%', label: 'Query & Report Speedup' },
+  { value: '200+', label: 'Mission-Critical Reports' }
 ];
 
 export function HeroSection({ profile, theme, onSelectTech }: HeroSectionProps) {
   return (
     <section id="top" className="hero">
-      <div className="container hero-grid">
+      <div className="container">
+        <div className="hero-grid">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span className="prestige-kicker" style={{ marginBottom: '1.15rem' }}>
+              <Sparkles size={13} />
+              Senior-Grade Full-Stack Engineer · Open Worldwide
+            </span>
+
+            <h1 className="hero-headline">
+              Engineering Flagship Software That{' '}
+              <span className="editorial-accent">Commands</span> Scale.
+            </h1>
+
+            <p className="hero-bio">
+              I&apos;m <strong>{profile.full_name}</strong> — architecting{' '}
+              <strong>.NET 8</strong>, <strong>React</strong>, <strong>Angular</strong>, and{' '}
+              <strong>PostgreSQL</strong> platforms trusted across UK enterprise commerce,
+              real-time logistics, and distributed cloud ecosystems.
+            </p>
+
+            <div className="hero-cta-row">
+              <a href="#work" className="btn btn-prestige">
+                <span>Explore Selected Work</span>
+                <ArrowUpRight size={17} />
+              </a>
+              <a href="#contact" className="btn btn-glass">
+                <span>Start a Conversation</span>
+              </a>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.72, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <DeveloperCharacterStage theme={theme} onSelectTech={onSelectTech} />
+          </motion.div>
+        </div>
+
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          className="authority-strip"
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <span className="coord-eyebrow" style={{ marginBottom: '0.9rem' }}>
-            00 // FULL-STACK ARCHITECT · AHMEDABAD, INDIA
-          </span>
-
-          <h1 className="hero-headline">{profile.tagline}</h1>
-
-          <p className="hero-bio">{profile.bio}</p>
-
-          <div className="hero-cta-row">
-            <a href="#systems" className="btn btn-copper">
-              <span>Inspect Live Systems</span>
-              <ArrowRight size={16} />
-            </a>
-            <a href="#contact" className="btn btn-outline">
-              <span>Start a Project</span>
-            </a>
-          </div>
-
-          <div className="proof-bar" aria-label="Production impact metrics">
-            {PROOF_METRICS.map((item) => (
-              <div key={item.label} className="proof-metric">
-                <div className="proof-metric-val">{item.value}</div>
-                <div className="proof-metric-lbl">{item.label}</div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 18 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <DeveloperCharacterStage theme={theme} onSelectTech={onSelectTech} />
+          {AUTHORITY_METRICS.map((item) => (
+            <div key={item.label}>
+              <div className="authority-stat-val">{item.value}</div>
+              <div className="authority-stat-lbl">{item.label}</div>
+            </div>
+          ))}
         </motion.div>
       </div>
     </section>

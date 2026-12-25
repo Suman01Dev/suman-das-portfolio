@@ -10,7 +10,11 @@ export function ScrollHUD() {
 
   return (
     <>
-      <div className="blueprint-canvas" aria-hidden="true" />
+      <div className="ambient-stage" aria-hidden="true">
+        <div className="ambient-beam gold" />
+        <div className="ambient-beam cyan" />
+        <div className="ambient-beam violet" />
+      </div>
       <div className="scroll-progress-track" aria-hidden="true">
         <motion.div className="scroll-progress-bar" style={{ scaleX }} />
       </div>

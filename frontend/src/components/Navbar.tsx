@@ -7,22 +7,20 @@ interface NavbarProps {
   onToggleTheme: () => void;
   onOpenCommandPalette: () => void;
   health: HealthStatus | null;
-  handleName: string;
 }
 
 const NAV_ITEMS = [
-  { href: '#systems', label: '01 Systems' },
-  { href: '#proof', label: '02 Proof' },
-  { href: '#stack', label: '03 Stack' },
-  { href: '#contact', label: '04 Contact' }
+  { href: '#work', label: 'Selected Work' },
+  { href: '#capabilities', label: 'Capabilities' },
+  { href: '#credentials', label: 'Authority' },
+  { href: '#contact', label: 'Contact' }
 ];
 
 export function Navbar({
   theme,
   onToggleTheme,
   onOpenCommandPalette,
-  health,
-  handleName
+  health
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const dbConnected = health?.database?.connected ?? false;
@@ -30,10 +28,10 @@ export function Navbar({
   return (
     <header className="navbar-wrap">
       <div className="container">
-        <div className="navbar-inner">
+        <div className="navbar-capsule">
           <a href="#top" className="brand-mark">
-            <span className="brand-slash">SD //</span>
-            <span>{handleName.replace(/^SD\s*\/\/\s*/i, '')}</span>
+            <span className="brand-crest">SD</span>
+            <span>SUMAN DAS</span>
           </a>
 
           <nav className="nav-links" aria-label="Primary navigation">
@@ -46,25 +44,24 @@ export function Navbar({
 
           <div className="nav-actions">
             <span
-              className="available-pill"
+              className="status-badge"
               title={
                 dbConnected
-                  ? `API & PostgreSQL Live (${health?.database.engine})`
-                  : 'Checking API connection...'
+                  ? `API Connected (${health?.database.engine})`
+                  : 'Checking service status...'
               }
             >
-              <span className={`status-dot ${dbConnected ? '' : 'offline'}`} />
-              <span>Open to Relocate · Available</span>
+              <span className="status-dot" />
+              <span>Available</span>
             </span>
 
             <button
               type="button"
               className="icon-btn cmd-btn"
               onClick={onOpenCommandPalette}
-              aria-label="Open command palette"
+              aria-label="Open quick navigation"
             >
               <Command size={14} />
-              <span>Jump</span>
               <span className="kbd-hint">Ctrl K</span>
             </button>
 

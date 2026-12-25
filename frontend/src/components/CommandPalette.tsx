@@ -22,11 +22,11 @@ export function CommandPalette({
   }, [open]);
 
   const actions = [
-    { label: '01 // Jump to Live Architecture Proofs', run: () => (location.hash = '#systems') },
-    { label: '02 // Jump to Engineering Case Proofs', run: () => (location.hash = '#proof') },
-    { label: '03 // Jump to Capabilities Matrix', run: () => (location.hash = '#stack') },
-    { label: '04 // Jump to Contact Terminal', run: () => (location.hash = '#contact') },
-    { label: 'Toggle Dark / Light Blueprint Theme', run: onToggleTheme },
+    { label: 'Jump to Selected Work', run: () => (location.hash = '#work') },
+    { label: 'Jump to Capabilities', run: () => (location.hash = '#capabilities') },
+    { label: 'Jump to Authority & Credentials', run: () => (location.hash = '#credentials') },
+    { label: 'Jump to Contact Studio', run: () => (location.hash = '#contact') },
+    { label: 'Toggle Dark / Light Theme', run: onToggleTheme },
     { label: `Copy Email (${email})`, run: () => navigator.clipboard?.writeText(email) }
   ].filter((a) => a.label.toLowerCase().includes(search.toLowerCase()));
 
@@ -64,7 +64,7 @@ export function CommandPalette({
               <input
                 autoFocus
                 type="text"
-                placeholder="Jump to section or run command..."
+                placeholder="Jump to section or action..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 style={{

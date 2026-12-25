@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
-import { ArchitectureTraceLab } from './components/ArchitectureTraceLab';
+import { AuthorityCredentials } from './components/AuthorityCredentials';
+import { CapabilitiesBento } from './components/CapabilitiesBento';
 import { CommandPalette } from './components/CommandPalette';
 import { ContactSection } from './components/ContactSection';
+import { FlagshipWorks } from './components/FlagshipWorks';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
-import { ProofSection } from './components/ProofSection';
 import { ScrollHUD } from './components/ScrollHUD';
-import { SkillsMatrix } from './components/SkillsMatrix';
 import { fetchHealth, fetchPortfolio, starProject } from './services/api';
 import type { HealthStatus, PortfolioData } from './types/portfolio';
 
-const TECH_TO_SLUG: Record<string, string> = {
+const TECH_TO_WORK: Record<string, string> = {
   Azure: 'sfo-wms-enterprise-pipeline',
   '.NET 8': 'zero-trust-api-mesh',
   Angular: 'sfo-wms-enterprise-pipeline',
@@ -25,7 +25,7 @@ export function App() {
   });
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [portfolio, setPortfolio] = useState<PortfolioData | null>(null);
-  const [selectedSlug, setSelectedSlug] = useState('zero-trust-api-mesh');
+  const [highlightedSlug, setHighlightedSlug] = useState<string | null>(null);
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -58,9 +58,6 @@ export function App() {
         ]);
         if (!active) return;
         setPortfolio(portfolioData);
-        if (portfolioData.projects[0]?.slug) {
-          setSelectedSlug(portfolioData.projects[0].slug);
-        }
         setHealth(healthData);
       } catch (err) {
         if (!active) return;
@@ -92,11 +89,11 @@ export function App() {
   };
 
   const handleSelectTech = (techLabel: string) => {
-    const targetSlug = TECH_TO_SLUG[techLabel];
-    if (targetSlug) {
-      setSelectedSlug(targetSlug);
+    const slug = TECH_TO_WORK[techLabel];
+    if (slug) {
+      setHighlightedSlug(slug);
     }
-    document.getElementById('systems')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleInquirySaved = (newTotal: number) => {
@@ -116,21 +113,20 @@ export function App() {
         onToggleTheme={toggleTheme}
         onOpenCommandPalette={() => setPaletteOpen(true)}
         health={health}
-        handleName={portfolio?.profile.studio_handle || 'SD // Suman Das'}
       />
 
       {error && (
         <main className="container section">
-          <div className="blueprint-card alert-banner error">
-            <strong>Backend Connection Needed:</strong> {error}.
+          <div className="luxury-card alert-banner error">
+            <strong>Service Notice:</strong> {error}.
           </div>
         </main>
       )}
 
       {!portfolio && !error && (
         <main className="container section">
-          <div className="blueprint-card" style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
-            Initializing portfolio blueprint...
+          <div className="luxury-card" style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
+            Loading Suman Das&apos;s flagship portfolio...
           </div>
         </main>
       )}
@@ -142,14 +138,13 @@ export function App() {
             theme={theme}
             onSelectTech={handleSelectTech}
           />
-          <ArchitectureTraceLab
+          <FlagshipWorks
             projects={portfolio.projects}
-            selectedSlug={selectedSlug}
-            onSelectSlug={setSelectedSlug}
+            highlightedSlug={highlightedSlug}
             onStarProject={handleStarProject}
           />
-          <ProofSection principles={portfolio.profile.principles} />
-          <SkillsMatrix skillGroups={portfolio.skillGroups} />
+          <CapabilitiesBento skillGroups={portfolio.skillGroups} />
+          <AuthorityCredentials />
           <ContactSection
             profile={portfolio.profile}
             health={health}
@@ -168,9 +163,11 @@ export function App() {
       <footer className="footer">
         <div className="container footer-inner">
           <span>
-            © {new Date().getFullYear()} Suman Das · React + Node.js + PostgreSQL
+            © {new Date().getFullYear()} Suman Das · Engineered with React, Node.js &amp; PostgreSQL
           </span>
-          <span>Press Ctrl+K for Quick Jump</span>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem' }}>
+            Press Ctrl+K to navigate
+          </span>
         </div>
       </footer>
     </>

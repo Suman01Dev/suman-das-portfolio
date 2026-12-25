@@ -1,16 +1,23 @@
 import { useEffect, useState } from 'react';
+import { ArchitectureTraceLab } from './components/ArchitectureTraceLab';
 import { CommandPalette } from './components/CommandPalette';
 import { ContactSection } from './components/ContactSection';
-import { EngineeringLab } from './components/EngineeringLab';
-import { FloatingDock } from './components/FloatingDock';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
+import { ProofSection } from './components/ProofSection';
 import { ScrollHUD } from './components/ScrollHUD';
-import { ScrollStorySection } from './components/ScrollStorySection';
 import { SkillsMatrix } from './components/SkillsMatrix';
-import { StackMarquee } from './components/StackMarquee';
 import { fetchHealth, fetchPortfolio, starProject } from './services/api';
 import type { HealthStatus, PortfolioData } from './types/portfolio';
+
+const TECH_TO_SLUG: Record<string, string> = {
+  Azure: 'sfo-wms-enterprise-pipeline',
+  '.NET 8': 'zero-trust-api-mesh',
+  Angular: 'sfo-wms-enterprise-pipeline',
+  React: 'realtime-react-node-postgres',
+  'Node.js': 'realtime-react-node-postgres',
+  PostgreSQL: 'realtime-react-node-postgres'
+};
 
 export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -18,6 +25,7 @@ export function App() {
   });
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [portfolio, setPortfolio] = useState<PortfolioData | null>(null);
+  const [selectedSlug, setSelectedSlug] = useState('zero-trust-api-mesh');
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -50,6 +58,9 @@ export function App() {
         ]);
         if (!active) return;
         setPortfolio(portfolioData);
+        if (portfolioData.projects[0]?.slug) {
+          setSelectedSlug(portfolioData.projects[0].slug);
+        }
         setHealth(healthData);
       } catch (err) {
         if (!active) return;
@@ -80,6 +91,14 @@ export function App() {
     });
   };
 
+  const handleSelectTech = (techLabel: string) => {
+    const targetSlug = TECH_TO_SLUG[techLabel];
+    if (targetSlug) {
+      setSelectedSlug(targetSlug);
+    }
+    document.getElementById('systems')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const handleInquirySaved = (newTotal: number) => {
     setPortfolio((prev) =>
       prev ? { ...prev, stats: { ...prev.stats, totalInquiries: newTotal } } : prev
@@ -97,39 +116,43 @@ export function App() {
         onToggleTheme={toggleTheme}
         onOpenCommandPalette={() => setPaletteOpen(true)}
         health={health}
-        handleName={portfolio?.profile.studio_handle || 'suman.build()'}
+        handleName={portfolio?.profile.studio_handle || 'SD // Suman Das'}
       />
 
       {error && (
         <main className="container section">
-          <div className="glass-card alert-banner error">
-            <strong>Backend Connection Needed:</strong> {error}. Start the Node.js API server on
-            port 5000.
+          <div className="blueprint-card alert-banner error">
+            <strong>Backend Connection Needed:</strong> {error}.
           </div>
         </main>
       )}
 
       {!portfolio && !error && (
         <main className="container section">
-          <div className="glass-card" style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
-            Booting interactive portfolio from PostgreSQL...
+          <div className="blueprint-card" style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
+            Initializing portfolio blueprint...
           </div>
         </main>
       )}
 
       {portfolio && (
         <main>
-          <HeroSection profile={portfolio.profile} theme={theme} />
-          <StackMarquee skills={portfolio.skills} />
-          <EngineeringLab
+          <HeroSection
+            profile={portfolio.profile}
+            theme={theme}
+            onSelectTech={handleSelectTech}
+          />
+          <ArchitectureTraceLab
             projects={portfolio.projects}
+            selectedSlug={selectedSlug}
+            onSelectSlug={setSelectedSlug}
             onStarProject={handleStarProject}
           />
-          <ScrollStorySection principles={portfolio.profile.principles} />
+          <ProofSection principles={portfolio.profile.principles} />
           <SkillsMatrix skillGroups={portfolio.skillGroups} />
           <ContactSection
             profile={portfolio.profile}
-            totalInquiries={portfolio.stats.totalInquiries}
+            health={health}
             onInquirySaved={handleInquirySaved}
           />
 
@@ -142,17 +165,12 @@ export function App() {
         </main>
       )}
 
-      <FloatingDock theme={theme} onToggleTheme={toggleTheme} />
-
       <footer className="footer">
         <div className="container footer-inner">
           <span>
-            © {new Date().getFullYear()} Suman Das · Built with React, Framer Motion, Node.js &amp;
-            PostgreSQL
+            © {new Date().getFullYear()} Suman Das · React + Node.js + PostgreSQL
           </span>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>
-            Press Ctrl+K for Quick Jump
-          </span>
+          <span>Press Ctrl+K for Quick Jump</span>
         </div>
       </footer>
     </>

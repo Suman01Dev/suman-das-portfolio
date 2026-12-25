@@ -13,6 +13,7 @@ import {
 
 interface DeveloperCharacterStageProps {
   theme: 'dark' | 'light';
+  onSelectTech?: (techLabel: string) => void;
 }
 
 const ORBITING_TECHS = [
@@ -24,50 +25,49 @@ const ORBITING_TECHS = [
   { label: 'PostgreSQL', color: '#60a5fa', Symbol: PostgresSymbol }
 ];
 
-const FLOATING_SPARKS = [
-  { left: '66%', top: '20%', delay: 0, size: 6 },
-  { left: '78%', top: '28%', delay: 0.7, size: 5 },
-  { left: '58%', top: '38%', delay: 1.3, size: 7 },
-  { left: '72%', top: '46%', delay: 0.4, size: 5 },
-  { left: '84%', top: '36%', delay: 1.8, size: 6 },
-  { left: '64%', top: '54%', delay: 2.2, size: 4 }
-];
-
-export function DeveloperCharacterStage({ theme }: DeveloperCharacterStageProps) {
+export function DeveloperCharacterStage({
+  theme,
+  onSelectTech
+}: DeveloperCharacterStageProps) {
   const [mode, setMode] = useState<'studio' | 'orbit'>('studio');
   const [greetingPhase, setGreetingPhase] = useState<'namaste' | 'coding'>('namaste');
   const stageRef = useRef<HTMLDivElement>(null);
-  const badgeRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const badgeRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), {
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5, -5]), {
     stiffness: 180,
-    damping: 24
+    damping: 26
   });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-9, 9]), {
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), {
     stiffness: 180,
-    damping: 24
+    damping: 26
   });
 
+  // Preload both images immediately so Namaste -> Coding crossfade has zero dark flash
   useEffect(() => {
+    const img1 = new Image();
+    img1.src = '/suman-3d-namaste.jpg';
+    const img2 = new Image();
+    img2.src = '/suman-3d-hero.jpg';
+
     const timer = setTimeout(() => {
       setGreetingPhase('coding');
-    }, 3400);
+    }, 3200);
     return () => clearTimeout(timer);
   }, []);
 
-  // Circular 60fps orbit tightly hugging the holographic Earth globe, kept clear of the character
   useEffect(() => {
     if (mode !== 'studio') return;
     let rafId = 0;
     const start = performance.now();
 
     const tick = (now: number) => {
-      const t = (now - start) * 0.00062;
+      const t = (now - start) * 0.00058;
       const boxW = stageRef.current?.clientWidth || 540;
-      const boxH = stageRef.current?.clientHeight || 430;
+      const boxH = stageRef.current?.clientHeight || 440;
       const radius = Math.min(boxW * 0.165, boxH * 0.215, 92);
 
       ORBITING_TECHS.forEach((_, idx) => {
@@ -79,8 +79,8 @@ export function DeveloperCharacterStage({ theme }: DeveloperCharacterStageProps)
         const y = Math.sin(angle) * radius;
 
         const depth = Math.sin(angle);
-        const scale = 0.86 + (depth + 1) * 0.1;
-        const opacity = 0.72 + (depth + 1) * 0.14;
+        const scale = 0.88 + (depth + 1) * 0.09;
+        const opacity = 0.78 + (depth + 1) * 0.11;
 
         el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(2);
@@ -112,129 +112,98 @@ export function DeveloperCharacterStage({ theme }: DeveloperCharacterStageProps)
           <motion.div
             key="studio-3d"
             ref={stageRef}
-            className="scene3d-shell studio-portrait-shell"
+            className="scene3d-shell"
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
             style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.35 }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.3 }}
           >
-            <div className="scene3d-hud-top" style={{ justifyContent: 'flex-end' }}>
+            <div className="scene3d-hud-top">
               <button
                 type="button"
                 className="icon-btn"
-                style={{ height: '30px', fontSize: '0.73rem' }}
+                style={{
+                  height: '30px',
+                  fontSize: '0.73rem',
+                  background: 'rgba(9, 13, 22, 0.84)',
+                  color: '#f8fafc',
+                  borderColor: 'rgba(56, 189, 248, 0.35)'
+                }}
                 onClick={() => setMode('orbit')}
               >
-                <Box size={13} color="var(--accent-cyan)" />
+                <Box size={13} color="#38bdf8" />
                 <span>3D Orbit</span>
               </button>
             </div>
 
+            {/* Both images stay mounted; opacity crossfades cleanly with zero black frame gap */}
             <motion.div
               className="studio-portrait-media"
-              animate={{ scale: [1.01, 1.03, 1.01] }}
-              transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+              animate={{ scale: [1.01, 1.028, 1.01] }}
+              transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <AnimatePresence mode="sync">
-                {greetingPhase === 'namaste' ? (
-                  <motion.img
-                    key="img-namaste"
-                    src="/suman-3d-namaste.jpg"
-                    alt="3D character of Suman Das facing the viewer with a gentle faint smile and Namaste greeting"
-                    className="studio-portrait-img"
-                    style={{ position: 'absolute', inset: 0 }}
-                    initial={{ opacity: 0, scale: 1.02 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.99 }}
-                    transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                ) : (
-                  <motion.img
-                    key="img-coding"
-                    src="/suman-3d-hero.jpg"
-                    alt="3D character of Suman Das coding at his desk and gazing up at a glowing holographic Earth"
-                    className="studio-portrait-img"
-                    style={{ position: 'absolute', inset: 0 }}
-                    initial={{ opacity: 0, scale: 0.99 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                )}
-              </AnimatePresence>
+              <img
+                src="/suman-3d-hero.jpg"
+                alt="3D character of Suman Das coding at his workstation gazing toward the holographic globe"
+                className="studio-portrait-img"
+                loading="eager"
+                decoding="sync"
+              />
+              <motion.img
+                src="/suman-3d-namaste.jpg"
+                alt="3D character of Suman Das greeting with Namaste"
+                className="studio-portrait-img"
+                loading="eager"
+                decoding="sync"
+                initial={{ opacity: 1 }}
+                animate={{ opacity: greetingPhase === 'namaste' ? 1 : 0 }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              />
               <div className="studio-portrait-vignette" aria-hidden="true" />
             </motion.div>
 
-            {/* Circular tech stack symbols revolving strictly around the globe */}
-            <div className="globe-orbit-anchor" aria-hidden="true">
+            {/* Interactive circular tech symbols orbiting strictly around the holographic Earth */}
+            <div className="globe-orbit-anchor">
               {ORBITING_TECHS.map((tech, idx) => {
                 const Symbol = tech.Symbol;
                 return (
-                  <span
+                  <button
                     key={tech.label}
+                    type="button"
                     ref={(el) => {
                       badgeRefs.current[idx] = el;
                     }}
                     className="globe-symbol-orb"
-                    title={tech.label}
+                    title={`Inspect ${tech.label} in Architecture Lab`}
+                    aria-label={`Inspect ${tech.label}`}
+                    onClick={() => onSelectTech?.(tech.label)}
                     style={{
                       borderColor: `${tech.color}88`,
                       boxShadow: `0 0 14px ${tech.color}44`
                     }}
                   >
                     <Symbol />
-                  </span>
+                  </button>
                 );
               })}
-            </div>
-
-            <div className="holo-overlay" aria-hidden="true">
-              <motion.div
-                className="holo-orbit-ring"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
-              />
-              {FLOATING_SPARKS.map((spark, idx) => (
-                <motion.span
-                  key={idx}
-                  className="holo-spark"
-                  style={{
-                    left: spark.left,
-                    top: spark.top,
-                    width: `${spark.size}px`,
-                    height: `${spark.size}px`
-                  }}
-                  animate={{
-                    y: [0, -26, -42],
-                    opacity: [0, 0.95, 0],
-                    scale: [0.6, 1.2, 0.5]
-                  }}
-                  transition={{
-                    duration: 3.2,
-                    delay: spark.delay,
-                    repeat: Infinity,
-                    ease: 'easeOut'
-                  }}
-                />
-              ))}
             </div>
 
             <div className="scene3d-caption">
               {greetingPhase === 'namaste'
                 ? 'Namaste! Welcome to my engineering space.'
-                : 'Smart code on the screen · A world to impact above.'}
+                : 'Click any orbiting stack symbol to inspect live systems.'}
             </div>
           </motion.div>
         ) : (
           <motion.div
             key="orbit-3d"
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.35 }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.3 }}
             style={{ position: 'relative' }}
           >
             <button
@@ -242,15 +211,18 @@ export function DeveloperCharacterStage({ theme }: DeveloperCharacterStageProps)
               className="icon-btn"
               style={{
                 position: 'absolute',
-                bottom: '0.78rem',
-                right: '0.85rem',
-                zIndex: 6,
+                top: '0.85rem',
+                left: '0.85rem',
+                zIndex: 7,
                 height: '30px',
-                fontSize: '0.74rem'
+                fontSize: '0.73rem',
+                background: 'rgba(9, 13, 22, 0.86)',
+                color: '#f8fafc',
+                borderColor: 'rgba(56, 189, 248, 0.35)'
               }}
               onClick={() => setMode('studio')}
             >
-              <Sparkles size={13} color="var(--accent-cyan)" />
+              <Sparkles size={13} color="#f59e0b" />
               <span>3D Character View</span>
             </button>
             <DeveloperScene3D theme={theme} />

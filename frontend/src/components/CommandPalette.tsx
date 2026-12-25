@@ -22,11 +22,11 @@ export function CommandPalette({
   }, [open]);
 
   const actions = [
-    { label: 'Jump to Interactive Architecture Lab', run: () => (location.hash = '#lab') },
-    { label: 'Jump to Engineering Philosophy', run: () => (location.hash = '#craft') },
-    { label: 'Jump to Interactive Tech Stack', run: () => (location.hash = '#stack') },
-    { label: 'Jump to Direct Studio Contact', run: () => (location.hash = '#contact') },
-    { label: 'Toggle Dark / Light Theme', run: onToggleTheme },
+    { label: '01 // Jump to Live Architecture Proofs', run: () => (location.hash = '#systems') },
+    { label: '02 // Jump to Engineering Case Proofs', run: () => (location.hash = '#proof') },
+    { label: '03 // Jump to Capabilities Matrix', run: () => (location.hash = '#stack') },
+    { label: '04 // Jump to Contact Terminal', run: () => (location.hash = '#contact') },
+    { label: 'Toggle Dark / Light Blueprint Theme', run: onToggleTheme },
     { label: `Copy Email (${email})`, run: () => navigator.clipboard?.writeText(email) }
   ].filter((a) => a.label.toLowerCase().includes(search.toLowerCase()));
 
@@ -41,15 +41,15 @@ export function CommandPalette({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
+          transition={{ duration: 0.16 }}
         >
           <motion.div
             className="command-modal"
             onClick={(e) => e.stopPropagation()}
-            initial={{ opacity: 0, scale: 0.95, y: -16 }}
+            initial={{ opacity: 0, scale: 0.96, y: -12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -12 }}
-            transition={{ duration: 0.2 }}
+            exit={{ opacity: 0, scale: 0.96, y: -10 }}
+            transition={{ duration: 0.18 }}
           >
             <div
               style={{
@@ -64,7 +64,7 @@ export function CommandPalette({
               <input
                 autoFocus
                 type="text"
-                placeholder="Type a command or section..."
+                placeholder="Jump to section or run command..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 style={{
@@ -72,7 +72,7 @@ export function CommandPalette({
                   border: 'none',
                   background: 'transparent',
                   color: 'var(--text-primary)',
-                  fontSize: '0.96rem',
+                  fontSize: '0.94rem',
                   outline: 'none'
                 }}
               />

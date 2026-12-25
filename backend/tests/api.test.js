@@ -75,17 +75,18 @@ describe('Portfolio API', () => {
     assert.equal(res.body.database.connected, true);
   });
 
-  it('returns original showcase portfolio data and tech stacks', async () => {
+  it('returns balanced 6-category skills, trace spans, and proof principles', async () => {
     const res = await requestApp('GET', '/api/portfolio');
     assert.equal(res.status, 200);
     assert.equal(res.body.profile.full_name, 'Suman Das');
     assert.equal(res.body.projects.length, 3);
-    assert.ok(res.body.skills.length > 30);
-    assert.ok(res.body.profile.principles.length === 4);
+    assert.equal(Object.keys(res.body.skillGroups).length, 6);
+    assert.ok(Array.isArray(res.body.projects[0].interactive_demo.traceSpans));
+    assert.equal(res.body.profile.principles.length, 4);
   });
 
   it('filters skills by category and query', async () => {
-    const res = await requestApp('GET', '/api/skills?category=Frontend%20Craft&q=React');
+    const res = await requestApp('GET', '/api/skills?category=Frontend%20Systems&q=React');
     assert.equal(res.status, 200);
     assert.equal(res.body.skills.length, 1);
     assert.equal(res.body.skills[0].name, 'React');
@@ -95,7 +96,7 @@ describe('Portfolio API', () => {
     const res = await requestApp('PATCH', '/api/projects/zero-trust-api-mesh/star');
     assert.equal(res.status, 200);
     assert.equal(res.body.project.slug, 'zero-trust-api-mesh');
-    assert.equal(res.body.project.stars, 33);
+    assert.equal(res.body.project.stars, 35);
   });
 
   it('validates and stores contact messages in PostgreSQL', async () => {

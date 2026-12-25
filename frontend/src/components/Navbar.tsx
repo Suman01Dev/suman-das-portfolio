@@ -11,10 +11,10 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { href: '#lab', label: 'Lab' },
-  { href: '#craft', label: 'Craft' },
-  { href: '#stack', label: 'Stack' },
-  { href: '#contact', label: 'Connect' }
+  { href: '#systems', label: '01 Systems' },
+  { href: '#proof', label: '02 Proof' },
+  { href: '#stack', label: '03 Stack' },
+  { href: '#contact', label: '04 Contact' }
 ];
 
 export function Navbar({
@@ -30,15 +30,13 @@ export function Navbar({
   return (
     <header className="navbar-wrap">
       <div className="container">
-        <div className="navbar-pill-shell">
+        <div className="navbar-inner">
           <a href="#top" className="brand-mark">
-            <span className="brand-orb">SD</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.88rem' }}>
-              {handleName}
-            </span>
+            <span className="brand-slash">SD //</span>
+            <span>{handleName.replace(/^SD\s*\/\/\s*/i, '')}</span>
           </a>
 
-          <nav className="nav-segmented" aria-label="Primary navigation">
+          <nav className="nav-links" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => (
               <a key={item.href} href={item.href} className="nav-link">
                 {item.label}
@@ -51,22 +49,22 @@ export function Navbar({
               className="available-pill"
               title={
                 dbConnected
-                  ? `PostgreSQL Live (${health?.database.engine})`
-                  : 'Connecting to PostgreSQL API...'
+                  ? `API & PostgreSQL Live (${health?.database.engine})`
+                  : 'Checking API connection...'
               }
             >
               <span className={`status-dot ${dbConnected ? '' : 'offline'}`} />
-              <span>{dbConnected ? 'Available' : 'Connecting'}</span>
+              <span>Open to Relocate · Available</span>
             </span>
 
             <button
               type="button"
-              className="icon-btn"
+              className="icon-btn cmd-btn"
               onClick={onOpenCommandPalette}
               aria-label="Open command palette"
             >
               <Command size={14} />
-              <span className="cmd-trigger-text">Jump</span>
+              <span>Jump</span>
               <span className="kbd-hint">Ctrl K</span>
             </button>
 

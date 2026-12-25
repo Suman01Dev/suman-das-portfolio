@@ -27,6 +27,13 @@ export interface FlowStep {
   note: string;
 }
 
+export interface TraceSpan {
+  service: string;
+  startMs: number;
+  durationMs: number;
+  color: 'amber' | 'cyan';
+}
+
 export interface Project {
   id: number;
   slug: string;
@@ -41,6 +48,7 @@ export interface Project {
     latency?: string;
     pattern?: string;
     security?: string;
+    traceSpans?: TraceSpan[];
   };
   stars: number;
 }

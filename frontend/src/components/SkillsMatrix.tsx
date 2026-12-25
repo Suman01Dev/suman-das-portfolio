@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Cpu, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import type { Skill } from '../types/portfolio';
 
 interface SkillsMatrixProps {
@@ -34,21 +34,16 @@ export function SkillsMatrix({ skillGroups }: SkillsMatrixProps) {
       <div className="container">
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: 0.45 }}
         >
-          <span className="eyebrow">
-            <Cpu size={14} />
-            Interactive Stack Matrix
-          </span>
-          <h2 className="section-title">
-            Technologies I <span className="serif-italic">build</span> with
-          </h2>
+          <span className="coord-eyebrow">03 // CAPABILITIES MATRIX</span>
+          <h2 className="section-title">Full-Stack &amp; Cloud Capabilities</h2>
           <p className="section-subtitle">
-            From React &amp; Angular frontends to .NET 8, Node.js, PostgreSQL, Docker, Azure, and
-            AI-assisted workflows—filter or search any tool in the stack.
+            Six balanced engineering domains spanning React &amp; Angular frontends, .NET 8 &amp;
+            Node.js APIs, security gateways, database tuning, cloud CI/CD, and AI-assisted delivery.
           </p>
         </motion.div>
 
@@ -69,11 +64,11 @@ export function SkillsMatrix({ skillGroups }: SkillsMatrixProps) {
           </div>
 
           <div className="search-input-wrap">
-            <Search size={16} />
+            <Search size={15} />
             <input
               type="search"
               className="search-input"
-              placeholder="Search stack (React, .NET 8, Postgres...)"
+              placeholder="Search technologies..."
               value={queryText}
               onChange={(e) => setQueryText(e.target.value)}
               aria-label="Search technologies"
@@ -82,34 +77,40 @@ export function SkillsMatrix({ skillGroups }: SkillsMatrixProps) {
         </div>
 
         {filteredEntries.length === 0 ? (
-          <div className="glass-card" style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
+          <div className="blueprint-card" style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
             No technologies matched &ldquo;{queryText}&rdquo;.
           </div>
         ) : (
-          <div className="skills-bento">
+          <div className="skills-matrix-grid">
             {filteredEntries.map(([category, items], groupIdx) => (
               <motion.article
                 key={category}
-                className="glass-card"
-                initial={{ opacity: 0, y: 26 }}
+                className="blueprint-card"
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: groupIdx * 0.06 }}
-                whileHover={{ y: -4 }}
+                transition={{ duration: 0.4, delay: groupIdx * 0.05 }}
               >
-                <h3
+                <div
                   style={{
-                    margin: '0 0 0.9rem',
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '1.08rem',
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'space-between'
+                    justifyContent: 'space-between',
+                    marginBottom: '0.85rem'
                   }}
                 >
-                  <span>{category}</span>
+                  <h3
+                    style={{
+                      margin: 0,
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '1.05rem'
+                    }}
+                  >
+                    {category}
+                  </h3>
                   <span className="tag">{items.length}</span>
-                </h3>
+                </div>
+
                 <div className="tech-pill-wrap">
                   {items.map((skill) => (
                     <span

@@ -147,21 +147,25 @@ export function DeveloperScene3D({ theme }: DeveloperScene3DProps) {
     camera.position.set(2.95, 1.92, -0.45);
     camera.lookAt(0, 1.02, 0.02);
 
-    // Rich Studio Three-Point + Screen Lighting
-    const ambient = new THREE.AmbientLight(theme === 'dark' ? 0xdbeafe : 0xffffff, 0.92);
+    // Rich Studio Three-Point + Bright Rim Lighting so 3D character is crisp in dark & light themes
+    const ambient = new THREE.AmbientLight(0xf8fafc, 1.45);
     scene.add(ambient);
 
-    const hemi = new THREE.HemisphereLight(0x38bdf8, 0x1e1b4b, 0.85);
+    const hemi = new THREE.HemisphereLight(0x7dd3fc, 0x312e81, 1.25);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfffbeb, 1.45);
+    const keyLight = new THREE.DirectionalLight(0xfffbeb, 1.85);
     keyLight.position.set(3.2, 5.5, 4.2);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.width = 1024;
     keyLight.shadow.mapSize.height = 1024;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x22d3ee, 0.75);
+    const frontFillLight = new THREE.DirectionalLight(0xfef3c7, 0.95);
+    frontFillLight.position.set(3.5, 2.2, -1.2);
+    scene.add(frontFillLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.05);
     rimLight.position.set(-3.5, 3.0, -2.5);
     scene.add(rimLight);
 

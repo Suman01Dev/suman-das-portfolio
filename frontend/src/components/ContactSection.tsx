@@ -1,19 +1,19 @@
 import { useState, type FormEvent } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { submitContact } from '../services/api';
-import type { HealthStatus, Profile } from '../types/portfolio';
+import type { Profile } from '../types/portfolio';
+import { MagneticButton } from './MagneticButton';
 
 interface ContactSectionProps {
   profile: Profile;
-  health: HealthStatus | null;
   onInquirySaved: (newTotal: number) => void;
+  onCursorChange: (label: string | null) => void;
 }
 
 export function ContactSection({
   profile,
-  health,
-  onInquirySaved
+  onInquirySaved,
+  onCursorChange
 }: ContactSectionProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -25,8 +25,6 @@ export function ContactSection({
     type: 'success' | 'error';
     text: string;
   } | null>(null);
-
-  const dbConnected = health?.database?.connected ?? false;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -44,7 +42,7 @@ export function ContactSection({
       onInquirySaved(result.totalInquiries);
       setFeedback({
         type: 'success',
-        text: `Thank you, ${result.submission.name}. Your message has been received and saved securely.`
+        text: `Thank you, ${result.submission.name}. Your message has been received and saved.`
       });
       setName('');
       setEmail('');
@@ -61,96 +59,50 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="curtain-footer-section">
       <div className="container">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="prestige-kicker">Direct Concierge</span>
-          <h2 className="section-title">
-            Let&apos;s Build Something <span className="editorial-accent">Unforgettable</span>
-          </h2>
-          <p className="section-subtitle">
-            Available for senior full-stack engineering roles, distributed architecture
-            engagements, and high-impact product builds worldwide.
-          </p>
-        </motion.div>
+        <span className="section-label">Start a Conversation</span>
 
-        <div className="contact-grid">
-          <div className="luxury-card" style={{ display: 'grid', gap: '0.85rem', alignContent: 'start' }}>
-            <a href={`mailto:${profile.email}`} className="contact-link-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-                <Mail size={18} color="var(--accent-gold)" />
-                <div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Direct Email</div>
-                  <div style={{ fontWeight: 600 }}>{profile.email}</div>
-                </div>
-              </div>
-              <ArrowUpRight size={16} color="var(--text-muted)" />
-            </a>
+        <h2 className="curtain-title">
+          Let&apos;s work <span style={{ color: 'var(--accent-ember)' }}>together.</span>
+        </h2>
 
-            <a href={`tel:${profile.phone.replace(/\s+/g, '')}`} className="contact-link-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-                <Phone size={18} color="var(--accent-emerald)" />
-                <div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Phone</div>
-                  <div style={{ fontWeight: 600 }}>{profile.phone}</div>
-                </div>
-              </div>
-              <ArrowUpRight size={16} color="var(--text-muted)" />
-            </a>
+        <div className="curtain-grid">
+          <div style={{ display: 'grid', gap: '1.25rem' }}>
+            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: '44ch' }}>
+              Available for senior full-stack .NET, React, and Angular roles or distributed
+              architecture collaborations worldwide.
+            </p>
 
-            <a
-              href={profile.linkedin_url}
-              target="_blank"
-              rel="noreferrer"
-              className="contact-link-card"
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-                <ArrowUpRight size={18} color="var(--accent-cyan)" />
-                <div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>LinkedIn</div>
-                  <div style={{ fontWeight: 600 }}>linkedin.com/in/suman-das-dev01</div>
-                </div>
-              </div>
-              <ArrowUpRight size={16} color="var(--text-muted)" />
-            </a>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+              <a href={`mailto:${profile.email}`} className="pill-chip">
+                <Mail size={15} color="var(--accent-ember)" />
+                <span>{profile.email}</span>
+              </a>
 
-            <div className="contact-link-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-                <MapPin size={18} color="var(--accent-violet)" />
-                <div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Location</div>
-                  <div style={{ fontWeight: 600 }}>{profile.location}</div>
-                </div>
-              </div>
-            </div>
+              <a href={`tel:${profile.phone.replace(/\s+/g, '')}`} className="pill-chip">
+                <Phone size={15} color="var(--accent-emerald)" />
+                <span>{profile.phone}</span>
+              </a>
 
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.55rem',
-                paddingTop: '0.4rem',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.75rem',
-                color: 'var(--accent-emerald)'
-              }}
-            >
-              <span className="status-dot" />
-              <span>
-                {dbConnected
-                  ? 'Direct Line Online · Typical response within 24 hours'
-                  : 'Typical response within 24 hours'}
+              <a
+                href={profile.linkedin_url}
+                target="_blank"
+                rel="noreferrer"
+                className="pill-chip"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight size={14} />
+              </a>
+
+              <span className="pill-chip">
+                <MapPin size={15} color="var(--accent-cyan)" />
+                <span>{profile.location}</span>
               </span>
             </div>
           </div>
 
-          <form className="luxury-card form-grid" onSubmit={handleSubmit}>
+          <form className="form-grid" onSubmit={handleSubmit}>
             <div className="form-row-2">
               <div>
                 <label className="field-label" htmlFor="contact-name">
@@ -170,14 +122,14 @@ export function ContactSection({
 
               <div>
                 <label className="field-label" htmlFor="contact-email">
-                  Work Email *
+                  Email *
                 </label>
                 <input
                   id="contact-email"
                   className="field-input"
                   type="email"
                   required
-                  placeholder="sarah@enterprise.com"
+                  placeholder="sarah@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -187,7 +139,7 @@ export function ContactSection({
             <div className="form-row-2">
               <div>
                 <label className="field-label" htmlFor="contact-company">
-                  Company / Organization
+                  Company
                 </label>
                 <input
                   id="contact-company"
@@ -201,7 +153,7 @@ export function ContactSection({
 
               <div>
                 <label className="field-label" htmlFor="contact-type">
-                  Engagement Type
+                  Topic
                 </label>
                 <select
                   id="contact-type"
@@ -219,14 +171,14 @@ export function ContactSection({
 
             <div>
               <label className="field-label" htmlFor="contact-message">
-                How can we build together? *
+                Message *
               </label>
               <textarea
                 id="contact-message"
                 className="field-textarea"
                 required
                 minLength={10}
-                placeholder="Share details about your team, system goals, or timeline..."
+                placeholder="Tell me about the role, architecture, or timeline..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               />
@@ -236,12 +188,23 @@ export function ContactSection({
               <div className={`alert-banner ${feedback.type}`}>{feedback.text}</div>
             )}
 
-            <button type="submit" className="btn btn-prestige" disabled={submitting}>
-              <Send size={15} />
-              <span>{submitting ? 'Sending...' : 'Send Direct Message'}</span>
-            </button>
+            <div>
+              <MagneticButton
+                type="submit"
+                disabled={submitting}
+                onCursorChange={onCursorChange}
+              >
+                <Send size={15} />
+                <span>{submitting ? 'Sending...' : 'Send Message'}</span>
+              </MagneticButton>
+            </div>
           </form>
         </div>
+
+        <footer className="footer-bottom">
+          <span>© {new Date().getFullYear()} Suman Das — React · Node.js · PostgreSQL</span>
+          <span>Ctrl+K Quick Jump</span>
+        </footer>
       </div>
     </section>
   );

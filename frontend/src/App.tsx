@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
-import { AuthorityCredentials } from './components/AuthorityCredentials';
-import { CapabilitiesBento } from './components/CapabilitiesBento';
 import { CommandPalette } from './components/CommandPalette';
 import { ContactSection } from './components/ContactSection';
-import { FlagshipWorks } from './components/FlagshipWorks';
+import { CraftExplorer } from './components/CraftExplorer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
+import { RecognitionSection } from './components/RecognitionSection';
 import { ScrollHUD } from './components/ScrollHUD';
-import { fetchHealth, fetchPortfolio, starProject } from './services/api';
-import type { HealthStatus, PortfolioData } from './types/portfolio';
+import { WorkIndexSection } from './components/WorkIndexSection';
+import { fetchPortfolio, starProject } from './services/api';
+import type { PortfolioData } from './types/portfolio';
 
 const TECH_TO_WORK: Record<string, string> = {
   Azure: 'sfo-wms-enterprise-pipeline',
@@ -25,8 +25,8 @@ export function App() {
   });
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [portfolio, setPortfolio] = useState<PortfolioData | null>(null);
-  const [highlightedSlug, setHighlightedSlug] = useState<string | null>(null);
-  const [health, setHealth] = useState<HealthStatus | null>(null);
+  const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
+  const [cursorText, setCursorText] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -52,13 +52,9 @@ export function App() {
 
     async function load() {
       try {
-        const [portfolioData, healthData] = await Promise.all([
-          fetchPortfolio(),
-          fetchHealth().catch(() => null)
-        ]);
+        const portfolioData = await fetchPortfolio();
         if (!active) return;
         setPortfolio(portfolioData);
-        setHealth(healthData);
       } catch (err) {
         if (!active) return;
         setError(
@@ -91,7 +87,7 @@ export function App() {
   const handleSelectTech = (techLabel: string) => {
     const slug = TECH_TO_WORK[techLabel];
     if (slug) {
-      setHighlightedSlug(slug);
+      setExpandedSlug(slug);
     }
     document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -106,27 +102,26 @@ export function App() {
 
   return (
     <>
-      <ScrollHUD />
+      <ScrollHUD cursorText={cursorText} />
 
       <Navbar
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenCommandPalette={() => setPaletteOpen(true)}
-        health={health}
       />
 
       {error && (
-        <main className="container section">
-          <div className="luxury-card alert-banner error">
+        <main className="container section-block">
+          <div className="alert-banner error">
             <strong>Service Notice:</strong> {error}.
           </div>
         </main>
       )}
 
       {!portfolio && !error && (
-        <main className="container section">
-          <div className="luxury-card" style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
-            Loading Suman Das&apos;s flagship portfolio...
+        <main className="container section-block">
+          <div style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
+            Loading...
           </div>
         </main>
       )}
@@ -137,18 +132,21 @@ export function App() {
             profile={portfolio.profile}
             theme={theme}
             onSelectTech={handleSelectTech}
+            onCursorChange={setCursorText}
           />
-          <FlagshipWorks
+          <WorkIndexSection
             projects={portfolio.projects}
-            highlightedSlug={highlightedSlug}
+            expandedSlug={expandedSlug}
+            onToggleSlug={setExpandedSlug}
             onStarProject={handleStarProject}
+            onCursorChange={setCursorText}
           />
-          <CapabilitiesBento skillGroups={portfolio.skillGroups} />
-          <AuthorityCredentials />
+          <CraftExplorer skillGroups={portfolio.skillGroups} />
+          <RecognitionSection />
           <ContactSection
             profile={portfolio.profile}
-            health={health}
             onInquirySaved={handleInquirySaved}
+            onCursorChange={setCursorText}
           />
 
           <CommandPalette
@@ -159,17 +157,6 @@ export function App() {
           />
         </main>
       )}
-
-      <footer className="footer">
-        <div className="container footer-inner">
-          <span>
-            © {new Date().getFullYear()} Suman Das · Engineered with React, Node.js &amp; PostgreSQL
-          </span>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem' }}>
-            Press Ctrl+K to navigate
-          </span>
-        </div>
-      </footer>
     </>
   );
 }

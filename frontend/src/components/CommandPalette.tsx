@@ -23,8 +23,8 @@ export function CommandPalette({
 
   const actions = [
     { label: 'Jump to Selected Work', run: () => (location.hash = '#work') },
-    { label: 'Jump to Capabilities', run: () => (location.hash = '#capabilities') },
-    { label: 'Jump to Authority & Credentials', run: () => (location.hash = '#credentials') },
+    { label: 'Jump to Engineering Craft', run: () => (location.hash = '#craft') },
+    { label: 'Jump to Credentials', run: () => (location.hash = '#recognition') },
     { label: 'Jump to Contact Studio', run: () => (location.hash = '#contact') },
     { label: 'Toggle Dark / Light Theme', run: onToggleTheme },
     { label: `Copy Email (${email})`, run: () => navigator.clipboard?.writeText(email) }
@@ -78,9 +78,9 @@ export function CommandPalette({
               />
               <button
                 type="button"
-                className="kbd-hint"
+                className="minimal-btn"
+                style={{ height: '26px', padding: '0 0.5rem' }}
                 onClick={onClose}
-                style={{ cursor: 'pointer', background: 'transparent' }}
               >
                 ESC
               </button>
